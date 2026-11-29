@@ -11,5 +11,8 @@ VALUES
 ('Rachel', 2, 4.99, 3, 'The perfect pocket-sized companion for long trips.', '/images/fabric-doll.jpg'),
 ('Ollie The Octopus', 1, 7.99, 36, 'He is cute. He is mischievous. He is a lot of fun... Will you take him home? ', '/images/stuffed-octopus.jpg'),
 ('Flower The Bunny', 1, 5.99, 5, 'She is shy and sweet, but her friendship is hard to beat!', '/images/stuffed-bunny.jpg'),
-('Cristopher The Bear', 1, 12.99, 0, 'The classic teddy bear we all love.', '/images/stuffed-teddy.jpg');
+('Cristopher The Bear', 1, 12.99, 0, 'The classic teddy bear we all love.', '/images/stuffed-teddy.jpg'),
+('Red Race Car', 3, 1.99, 50, 'A cool race car for your racing enthusiast!', '/images/race-car-toy.jpg'),
+('Pickup Truck Toy', 3, 2.99, 0, 'A pickup truck you will surely love', '/images/pickup-toy.jpg'),
+('Yellow Toy Car', 3, 0.99, 67, 'Simple yet classic', '/images/yellow-toy-car.jpg');
 
