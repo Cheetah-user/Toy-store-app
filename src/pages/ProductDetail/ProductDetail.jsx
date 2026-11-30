@@ -1,11 +1,27 @@
 //This should show the details of a product when a user clicks on it from the home page.
-import { mockToys } from "../../data/mockToys";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import "./ProductDetail.css";
 
 function ProductDetail({addToCart}) {
     const { id } = useParams();
-    const toy = mockToys.find((item) => item.id === Number(id));
+    const [toy, setToy] = useState(null);
+    const [loading, setLoading] = useState(true);
+    useEffect(() => {
+        async function fetchToy() {
+            try{
+                const responce = await fetch(`http://localhost:5001/api/toys/${id}`);
+                const data = await responce.json();
+                setToy(data);
+            }catch(err){
+                console.error('Error');
+            }finally{
+                setLoading(false);
+            }
+        }
+        fetchToy();
+    }, [id]);
+    if(loading) return <h2>Loading Toy</h2>
     if(!toy) return <h2>Toy not found!</h2>
     return (
         <div className="productdetail-container">
