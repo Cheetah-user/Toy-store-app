@@ -2,3 +2,9 @@
     text-align: center;
     border: 1px solid #d79af2;
 }
+
+.product-card-container img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+}

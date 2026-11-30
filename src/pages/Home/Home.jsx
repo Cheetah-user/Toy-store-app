@@ -1,8 +1,24 @@
 import ProductCard from "../../components/ProductCard/ProductCard";
-import { mockToys } from "../../data/mockToys";
+import { useState, useEffect } from "react";
 import "./Home.css"
 
 function Home() {
+    const [toys, setToys] = useState([]);
+    const [loading, setLoading] = useState(true);
+    useEffect(() => {
+        async function fetchToys() {
+          try{
+            const response = await fetch(`http://localhost:5001/api/toys`);
+            const data = await response.json();
+            setToys(data);
+          }catch(err){
+            console.error('Error');
+          }finally{
+            setLoading(false);
+          }
+        }
+        fetchToys();
+    }, [])
     return (
         <div className="home-page-container">
             <div className="page-banner">
@@ -10,7 +26,7 @@ function Home() {
                 <p>Find your child's forever friend!</p>
             </div>
             <div className="products-containers">
-                {mockToys.map((toy) => (
+                {toys.map((toy) => (
                     <ProductCard key={toy.id} toy={toy}/>
                 ))}
             </div>
