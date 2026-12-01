@@ -7,3 +7,9 @@
     border-radius: 8px;
     margin-bottom: 15px;
 }
+
+.cart-item-list img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+}
