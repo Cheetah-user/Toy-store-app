@@ -83,6 +83,31 @@ app.post('/api/signin', async (req, res) => {
     }
 });
 
+app.post('/api/checkout', async (req, res) => {
+    try{
+        const {address, country, zip, order_method, user_id, total_price, cart} = req.body;
+        const orderResult = await pool.query(
+            'INSERT INTO checkout (user_id, address, zip, country, order_method, total_price) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id',
+            [user_id || null, address, zip, country, order_method, total_price]
+        );
+        const checkoutId = orderResult.rows[0].id;
+        for(const item of cart){
+        const checkoutResult = await pool.query(
+            'INSERT INTO checked_out_toy (toy_id, checkout_id, quantity) VALUES ($1, $2, $3)',
+            [item.id, checkoutId, item.quantity]
+        );
+        const updateStock = await pool.query(
+            'UPDATE toy SET stock = stock - $1 WHERE id = $2',
+            [item.quantity, item.id]
+        );
+        }
+        res.status(201).json({message: 'Order placed!', checkoutId});
+    }catch(err){
+        console.error(err.message);
+        res.status(500).json({error: 'Server Error'});
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Listening on port: ${PORT}`);
 });
