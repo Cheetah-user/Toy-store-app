@@ -2,9 +2,13 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import './NavBar.css';
 
-function NavBar({cart = []}){
+function NavBar({cart = [], setCart, user, setUser}){
     const [isDropdown, setIsDropdown] = useState(false);
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+    function handleSignOut(){
+        setUser(null);
+        setCart([]);
+    }
     return (
         <nav className="nav-bar">
             <div className="toy-store-logo">
@@ -26,8 +30,17 @@ function NavBar({cart = []}){
                 </div>
                 <Link to="/">About Us</Link>
                 <Link to="/cart">🛒 Cart ({totalItems})</Link>
-                <Link to="/signin">Sign In</Link>
-                <Link to="/signup">Sign Up</Link>
+                {user ? (
+                    <>
+                        <span>Hi, {user.username}</span>
+                        <button onClick={handleSignOut}>Sign Out</button>
+                    </>
+                ): (
+                    <>
+                        <Link to="/signin">Sign In</Link>
+                        <Link to="/signup">Sign Up</Link>
+                    </>
+                )}
             </div>
 
         </nav>

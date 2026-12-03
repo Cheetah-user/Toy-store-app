@@ -1,22 +1,45 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./SignUp.css";
 import { useState } from "react";
 
-function SignUp() {
+function SignUp({setUser}) {
     const [isEmail, setIsEmail] = useState('');
     const [isUsername, setIsUsername] = useState('');
     const [isPassword, setIsPassword] = useState('');
     const [isConfirmedPassword, setIsConfirmedPassword] = useState('');
     const [error, setError] = useState('');
+    const navigate = useNavigate();
 
-    function handleSubmit(e){
+   async function handleSubmit(e){
         e.preventDefault();
         if(isPassword !== isConfirmedPassword){
           setError('Passwords do not match!');
           return;
         }else{
             setError('');
-            console.log('Submitted'); /*To see whether it works */
+        }
+        try{
+          const response = await fetch('http://localhost:5001/api/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                username: isUsername,
+                email: isEmail,
+                password: isPassword,
+            }),
+           });
+           const data = await response.json();
+           if(!response.ok){
+            setError(data.error || 'Sign up failed');
+            return;
+           }
+           setUser(data);
+           navigate('/');
+        }catch(err){
+           setError('Could not connect to server');
+           console.log(err);
         }
     }
     return (
