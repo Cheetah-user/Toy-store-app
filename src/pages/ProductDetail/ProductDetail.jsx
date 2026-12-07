@@ -1,12 +1,14 @@
 //This should show the details of a product when a user clicks on it from the home page.
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import "./ProductDetail.css";
 
-function ProductDetail({addToCart}) {
+function ProductDetail({addToCart, user}) {
     const { id } = useParams();
     const [toy, setToy] = useState(null);
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
+
     useEffect(() => {
         async function fetchToy() {
             try{
@@ -23,6 +25,14 @@ function ProductDetail({addToCart}) {
     }, [id]);
     if(loading) return <h2>Loading Toy</h2>
     if(!toy) return <h2>Toy not found!</h2>
+
+    function handleAddToCart(){
+        if(!user){
+            navigate('/signin', {state: {message: 'Please sign in to add toys to your cart'}});
+            return;
+        }
+        addToCart(toy)
+    }
     return (
         <div className="productdetail-container">
             <div className="product-details">
@@ -31,7 +41,7 @@ function ProductDetail({addToCart}) {
                    <h2>{toy.name}</h2>
                    <p>{toy.description}</p>
                    <p>Price: ${toy.price}</p>
-                   <button onClick={() => addToCart(toy)} disabled= {toy.stock === 0}> Add To Cart</button>
+                   <button onClick={handleAddToCart} disabled= {toy.stock === 0}> Add To Cart</button>
                    {toy.stock === 0 && (
                     <p className="out-of-stock-msg">Sorry! This item is out of stock.</p>
                    )}
