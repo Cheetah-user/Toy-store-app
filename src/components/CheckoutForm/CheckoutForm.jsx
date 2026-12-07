@@ -1,17 +1,43 @@
 import "./CheckoutForm.css";
 import { useState } from "react";
 
-function CheckoutForm({clearCart}) {
+function CheckoutForm({clearCart, cart, user}) {
     const [isAddress, setIsAddress] = useState('');
     const [isCountry, setIsCountry] = useState('');
     const [isZip, setIsZip] = useState('');
     const [isPayment, setIsPayment] = useState('Credit Card');
     const [orderSubmitted, setOrderSubmitted] = useState(false);
+    const [error, setError] = useState('');
     
-    function handleOrder(e){
+    const totalPrice = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+    async function handleOrder(e){
       e.preventDefault();
-      setOrderSubmitted(true);
-      clearCart();
+      try{
+        const response = await fetch('http://localhost:5001/api/checkout', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                user_id: user.id,
+                address: isAddress,
+                country: isCountry,
+                zip: isZip,
+                order_method: isPayment,
+                total_price: totalPrice,
+                cart: cart
+            }),
+        });
+        const data = await response.json();
+        if(!response.ok){
+            setError(data.error || 'Could not connect to server');
+            return;
+        }else{
+            clearCart();
+            setOrderSubmitted(true);
+        }
+      }catch(err){
+
+      }
+
     }
     return (
         <div className="checkout-form-container">
@@ -25,7 +51,7 @@ function CheckoutForm({clearCart}) {
                     <option>Cookies</option>
                     <option>Cash</option>
                 </select>
-
+                {error && <p className="error-msg">{error}</p>}
             </form>
             {orderSubmitted && <p>Thank you! Your order has been placed.</p>}
         </div>
