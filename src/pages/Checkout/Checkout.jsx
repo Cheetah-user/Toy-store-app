@@ -11,7 +11,8 @@ function Checkout({cart, clearCart, user}) {
             <div className="grid-cart-checkout-details">
                 <CheckoutForm cart={cart} clearCart={clearCart} user={user}/>
                 <CartTotal cart={cart}>
-                    <button type="submit" form="checkout-form">Complete Order</button>
+                    <button type="submit" form="checkout-form" disabled={cart.length === 0}>Complete Order</button>
+                    {cart.length === 0 && ( <p>Your Cart is empty</p>)}
                 </CartTotal>
             </div>
 

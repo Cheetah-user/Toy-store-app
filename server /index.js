@@ -86,6 +86,9 @@ app.post('/api/signin', async (req, res) => {
 app.post('/api/checkout', async (req, res) => {
     try{
         const {address, country, zip, order_method, user_id, total_price, cart} = req.body;
+        if(!cart || cart.length === 0){
+            return res.status(400).json({error: 'Cart cannot be empty'})
+        }
         const orderResult = await pool.query(
             'INSERT INTO checkout (user_id, address, zip, country, order_method, total_price) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id',
             [user_id || null, address, zip, country, order_method, total_price]
@@ -105,6 +108,25 @@ app.post('/api/checkout', async (req, res) => {
     }catch(err){
         console.error(err.message);
         res.status(500).json({error: 'Server Error'});
+    }
+});
+
+/*To retrieve mailing info given by user */
+app.get('/api/checkout/latest/:userId', async (req, res) => {
+    try{
+      const {userId} = req.params;
+      const result = await pool.query(
+        'SELECT address, country, zip FROM checkout WHERE user_id = $1 ORDER BY id DESC LIMIT 1',
+        [userId]
+      );
+      if(result.rows.length > 0){
+        return res.json(result.rows[0]);
+      }else{
+        return res.json(null);
+      }
+    } catch(err){
+      console.error(err.message);
+      res.status(500).json({error: 'Server Error'});
     }
 });
 
