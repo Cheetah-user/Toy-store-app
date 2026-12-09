@@ -28,8 +28,12 @@ function ProductDetail({addToCart, user}) {
 
     function handleAddToCart(){
         if(!user){
-            navigate('/signin', {state: {message: 'Please sign in to add toys to your cart'}});
-            return;
+            navigate('/signin', {
+                state: {
+                    message: 'Please sign in to add toys to your cart',
+                    from: `/product/${id}`,
+                },
+            });
         }
         addToCart(toy)
     }

@@ -7,9 +7,12 @@ function SignIn({setUser}) {
     const [isPassword, setIsPassword] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
+    const location = useLocation();
+
+    /*To return user to page they where looking at before having to sign in */
+    const from = location.state?.from || '/';
 
     /*To display the message in ProductDetails and Checkout when user is redirected to sign in page*/
-    const location = useLocation();
     const redirectMessage = location.state?.message;
 
     async function handleSubmit(e){
@@ -29,7 +32,7 @@ function SignIn({setUser}) {
             return; 
         }else{
             setUser(data);
-            navigate('/');
+            navigate(from);
         }
       }catch(err){
         console.error(err);

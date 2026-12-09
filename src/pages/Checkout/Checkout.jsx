@@ -4,7 +4,12 @@ import { Navigate } from "react-router-dom";
 
 function Checkout({cart, clearCart, user}) {
     if(!user){
-      return <Navigate to="/signin" state={{message: 'Please sign in to proceed to checkout'}}/>;
+      return <Navigate to="/signin" 
+      state={{
+        message: 'Please sign in to proceed to checkout',
+        from: `/checkout`,
+      }}
+      />;
     }
     return (
         <div className="checkout-details-page">
