@@ -14,9 +14,10 @@ function CheckoutForm({clearCart, cart, user}) {
       e.preventDefault();
       if(cart.length === 0) return;
       try{
+        const token = localStorage.getItem('token');
         const response = await fetch('http://localhost:5001/api/checkout', {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
+            headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`,},
             body: JSON.stringify({
                 user_id: user.id,
                 address: isAddress,
@@ -46,7 +47,13 @@ function CheckoutForm({clearCart, cart, user}) {
         
         async function fetchLatestAddress() {
             try{
-                const response = await fetch(`http://localhost:5001/api/checkout/latest/${user.id}`);
+                const token = localStorage.getItem('token');
+                const response = await fetch(`http://localhost:5001/api/checkout/latest/${user.id}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                    },
+                });
+                if(!response.ok) return;
                 const data = await response.json();
                 if(data){
                     setIsAddress(data.address || '');

@@ -35,7 +35,9 @@ function SignUp({setUser}) {
             setError(data.error || 'Sign up failed');
             return;
            }
-           setUser(data);
+           //Saves authentication token inside user's local storage
+           localStorage.setItem('token', data.token);
+           setUser(data.user);
            navigate('/');
         }catch(err){
            setError('Could not connect to server');

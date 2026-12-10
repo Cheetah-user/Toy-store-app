@@ -6,6 +6,8 @@ function NavBar({cart = [], setCart, user, setUser}){
     const [isDropdown, setIsDropdown] = useState(false);
     const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
     function handleSignOut(){
+        //Removes the authentication token from the user's local storage
+        localStorage.removeItem('token');
         setUser(null);
         setCart([]);
     }

@@ -31,7 +31,9 @@ function SignIn({setUser}) {
             setError(data.error || 'Invalid username or password');
             return; 
         }else{
-            setUser(data);
+            //Saves authentication token inside user's local storage
+            localStorage.setItem('token', data.token);
+            setUser(data.user);
             navigate(from);
         }
       }catch(err){
