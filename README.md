@@ -1,19 +1,78 @@
-# React + Vite
+# Toy Store E-Commerce App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack PERN (PostgreSQL, Express, React, Node.js) e-commerce storefront that features category browsing, user authentication, protected checkout routes, and it updates database inventory.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* Live Storefront: https://toy-store-app-xft3.onrender.com
+* Backend API: https://toy-store-api-k4l1.onrender.com/api/toys
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* Catalog & Category Filtering: Browse all toys or filter dynamically by category. It also keeps track of stock.
+* Authentication & Protected Routes: Sign up and sign in with bcrypt password hashing, JSON Web Tokens (JWT), and Express authenticateToken middleware protecting checkout endpoints.
+* Redirects & Session Persistence: Preserves user sessions and checkout data across page refreshes via localStorage, and redirects guests back to their previous page after signing in.
+* Checkout & Auto-Fill: Validates shipping inputs, subtracts purchased quantities from PostgreSQL inventory in real time, and auto-fills returning customers' most recent shipping address.
+* Automated Testing: Includes backend API integration tests (Jest & Supertest) and frontend component tests (Vitest & React Testing Library).
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* Frontend: React, React Router, Vite, CSS
+* Backend: Node.js, Express, jsonwebtoken, bcrypt, pg
+* Database: PostgreSQL
+* Testing & Deployment: Jest, Supertest, Vitest, React Testing Library, Render
+
+## Local Setup & Installation
+
+
+1. Clone the Repository
+
+```bash
+git clone https://github.com/Cheetah-user/toy-store-app.git
+cd toy-store-app
+```
+
+2. Set Up PostgreSQL Database
+
+Create a local PostgreSQL database and run the schema and seed files inside server/:
+```bash
+cd server
+psql -U postgres -d your_database_name -f schema.sql
+psql -U postgres -d your_database_name -f data.sql
+```
+
+3. Configure Environment Variables
+
+Create a server/.env file with your local PostgreSQL credentials and JWT secret:
+```env
+PGUSER=postgres
+PGHOST=localhost
+PGDATABASE=your_database_name
+PGPASSWORD=your_password
+PGPORT=5432
+JWT_SECRET=your_secret_key
+```
+
+4. Install Dependencies & Run Both Servers
+
+In one terminal (backend):
+```bash
+cd server
+npm install
+node index.js
+```
+
+In a second terminal (frontend):
+```bash
+npm install
+npm run dev
+```
+
+
+##Running Tests
+
+* Backend API Tests: cd server && npm test
+* Frontend Component Tests: npm test
 
 ## Image Credits
 * Photo by <a href="https://unsplash.com/@issaphotography?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Clarissa Watson</a> on <a href="https://unsplash.com/photos/white-and-brown-dog-plush-toy-fcWEuEtjae4?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
