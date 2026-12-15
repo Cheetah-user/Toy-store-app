@@ -69,7 +69,7 @@ npm run dev
 ```
 
 
-##Running Tests
+## Running Tests
 
 * Backend API Tests: cd server && npm test
 * Frontend Component Tests: npm test
