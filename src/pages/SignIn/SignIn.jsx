@@ -1,6 +1,7 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./SignIn.css";
 import { useState } from "react";
+import { API_URL } from "../../config";
 
 function SignIn({setUser}) {
     const [isUsername, setIsUsername] = useState('');
@@ -18,7 +19,7 @@ function SignIn({setUser}) {
     async function handleSubmit(e){
       e.preventDefault();
       try{
-        const response = await fetch('http://localhost:5001/api/signin', {
+        const response = await fetch(`${API_URL}/api/signin`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({

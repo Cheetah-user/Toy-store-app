@@ -1,6 +1,7 @@
 import ProductCard from "../../components/ProductCard/ProductCard";
 import { useState, useEffect } from "react";
 import "./Home.css"
+import { API_URL } from "../../config";
 
 function Home() {
     const [toys, setToys] = useState([]);
@@ -8,7 +9,7 @@ function Home() {
     useEffect(() => {
         async function fetchToys() {
           try{
-            const response = await fetch(`http://localhost:5001/api/toys`);
+            const response = await fetch(`${API_URL}/api/toys`);
             const data = await response.json();
             setToys(data);
           }catch(err){

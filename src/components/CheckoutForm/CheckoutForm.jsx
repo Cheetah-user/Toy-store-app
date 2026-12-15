@@ -1,5 +1,6 @@
 import "./CheckoutForm.css";
 import { useState, useEffect } from "react";
+import { API_URL } from "../../config";
 
 function CheckoutForm({clearCart, cart, user}) {
     const [isAddress, setIsAddress] = useState('');
@@ -15,7 +16,7 @@ function CheckoutForm({clearCart, cart, user}) {
       if(cart.length === 0) return;
       try{
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:5001/api/checkout', {
+        const response = await fetch(`${API_URL}/api/checkout`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`,},
             body: JSON.stringify({
@@ -48,7 +49,7 @@ function CheckoutForm({clearCart, cart, user}) {
         async function fetchLatestAddress() {
             try{
                 const token = localStorage.getItem('token');
-                const response = await fetch(`http://localhost:5001/api/checkout/latest/${user.id}`, {
+                const response = await fetch(`${API_URL}/api/checkout/latest/${user.id}`, {
                     headers: {
                         'Authorization': `Bearer ${token}`,
                     },

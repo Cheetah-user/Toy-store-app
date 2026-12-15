@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "./ProductDetail.css";
+import { API_URL } from "../../config";
 
 function ProductDetail({addToCart, user}) {
     const { id } = useParams();
@@ -12,7 +13,7 @@ function ProductDetail({addToCart, user}) {
     useEffect(() => {
         async function fetchToy() {
             try{
-                const responce = await fetch(`http://localhost:5001/api/toys/${id}`);
+                const responce = await fetch(`${API_URL}/api/toys/${id}`);
                 const data = await responce.json();
                 setToy(data);
             }catch(err){

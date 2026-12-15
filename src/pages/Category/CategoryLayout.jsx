@@ -2,6 +2,7 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import './CategoryLayout.css';
+import { API_URL } from "../../config";
 
 function CategoryLayout() {
     const {name} = useParams();
@@ -11,8 +12,8 @@ function CategoryLayout() {
     useEffect(() => {
         async function fetchCategory() {
             try{
-              const toysRes = await fetch(`http://localhost:5001/api/toys`);
-              const categoryRes = await fetch(`http://localhost:5001/api/categories`);
+              const toysRes = await fetch(`${API_URL}/api/toys`);
+              const categoryRes = await fetch(`${API_URL}/api/categories`);
               const toysData = await toysRes.json();
               const categoryData = await categoryRes.json();
               setToy(toysData);
